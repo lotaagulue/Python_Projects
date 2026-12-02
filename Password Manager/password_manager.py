@@ -1,3 +1,5 @@
+import os
+
 from cryptography.fernet import Fernet
 
 def write_key():
@@ -11,6 +13,9 @@ def load_key():
     file.close()
     return key
 
+# key.key and passwords.txt are local-only (see .gitignore); never commit them.
+if not os.path.exists("key.key"):
+    write_key()
 key = load_key()
 fer = Fernet(key)
 

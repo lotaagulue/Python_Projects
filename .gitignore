@@ -1,1 +1,7 @@
 venv/
+
+# Password manager secrets: never commit
+key.key
+passwords.txt
+*.key
+.env
